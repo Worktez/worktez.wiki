@@ -74,6 +74,13 @@ Present below the feature card on the dashboard, it consists the information reg
 ### Component Location:
 * worktrolly-ui/src/app/body/board/sprint-details
 
+## c. Focus Nav
+Present on the left of the dashboard, it consists the main functions of the dashboard like Active sprint and Backlog.
+### Custom Service Used:
+* BackEnd Service
+### Component Location:
+* worktrolly-ui/src/app/body/board/focus-nav
+
 # 5. My Dashboard
 This component displays the list of tasks assigned to the individual for the current sprint. The authorized user’s details are retrieved from the UserInterface  and the tasks assigned to them from the database are displayed.
 ### npm Used:
