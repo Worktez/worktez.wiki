@@ -1,4 +1,4 @@
-Internship Program 2021 - Nuke OSS wiki!
+Internship Program 2021 - Worktrolly OSS wiki!
 
 ## About Worktrolly OSS
 
