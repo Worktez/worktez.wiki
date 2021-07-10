@@ -16,5 +16,6 @@
 15. Type your team Id in the Team Id column   
     
 [[Click here to get started with Angular|https://angular.io/guide/setup-local]]   
+   
 Click here to clone and add firebase project
 
