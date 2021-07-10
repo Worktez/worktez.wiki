@@ -14,6 +14,7 @@
 13. Visit the firestore link from the terminal.
 14. Copy the Organization’s app key and paste it in the user's app key.
 15. Type your team Id in the Team Id column   
+    
 [[Click here to get started with Angular|https://angular.io/guide/setup-local]]   
 Click here to clone and add firebase project
 
