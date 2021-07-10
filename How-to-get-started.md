@@ -6,7 +6,7 @@
 2. To deploy a firebase project, use `firebase deploy` command.
    
 ## How to clone:   
-1. Fork the Worktrolly repository.
+1. Fork the [Worktrolly](https://github.com/Worktrolly/worktrolly) repository.
 2. Clone your fork: `git clone <your forked repository>`
 3. Add Upstream: `git remote add upstream  <Original Repository>`
 4. Check the upstream: `git remote -v`   
