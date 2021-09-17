@@ -1,1 +1,1 @@
-Welcome to the worktrolly wiki!
+Welcome to the Worktez wiki!
