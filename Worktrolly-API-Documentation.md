@@ -72,57 +72,61 @@ The Organization API is used for creating and updating Organizations and also to
 The Organization API resides under the following structure:<br>
 
 * organization.js :
-The organization.js file is the starting point for all API calls related to organisations. Every call to the API is forwarded to the organization.js file. The required functions are imported using the require function.
-The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.
-The onRequest() event has two arguments -
-Request object gives you access to the properties of the HTTP request sent by the client.
-Response object gives you a way to send a response back to the client.
-The mode is fetched from the body of the data brought by the request and checked if the mode is ‘create’ .
+The organization.js file is the starting point for all API calls related to organisations. Every call to the API is forwarded to the organization.js file. The required functions are imported using the require function.<br>
+The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.<br>
+The onRequest() event has two arguments - <br>
+1. **Request** object gives you access to the properties of the HTTP request sent by 
+   the client.
+2. **Response** object gives you a way to send a response back to the client.<br>
+   The mode is fetched from the body of the data brought by the request and checked if 
+   the mode is ‘create’ .
 To create the createOrg(request, response) is called.
 
-* createOrg.js
-In this an organization is auto setup using firebase tools and  fetch application data and update applications.
-1. setOrg , getOrg - functions present in lib.js.
-2. getOrgRawData - fetch the organization data.
-3. setOrgRawData - auto setup organization data.<br>
+* **createOrg.js**
+In this an organization is auto setup using firebase tools and  fetch application data and update applications.<br>
+1. **setOrg , getOrg **- functions present in lib.js.
+2. **getOrgRawData** - fetch the organization data.
+3. **setOrgRawData** - auto setup organization data.<br>
 
-All the details passed in through the body of the request are stored in variables for easy access.
-In the first promise The organization is obtained using the createOrg function and then the getOrg(orgDomain) is called to check if the organization is undefined or not.
-If the organization is undefined the setOrg() function is called with all the required details as parameters. Then the firestore resolves the first promise.
-In second promise, similarly it checks if AppDeatails document exist in raw data collection of Organization Domain document,
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+In the first promise The organization is obtained using the createOrg function and then the getOrg(orgDomain) is called to check if the organization is undefined or not.<br>
+If the organization is undefined the setOrg() function is called with all the required details as parameters. Then the firestore resolves the first promise.<br>
+In second promise, similarly it checks if AppDeatails document exist in raw data collection of Organization Domain document, <br>
 If not it creates a new one and also updates(increments) the TotalNumberOfOrganization in Appdetails of Raw Collection which is not under OrganizationDomain Document.Then Firestore resolves the second promise. API resolves all promises and returns to UI. 
-If the organization is created successfully return "Created Organization Successfully" else return "Error Creating Organization".
+If the organization is created successfully return "Created Organization Successfully" else return "Error Creating Organization".<br>
 
-* lib.js:      
+* **lib.js:**      
 There are seven functions present in lib.js.
 
-1. setOrg() function is called with all the fields present in the firestore database. 
-   To get to the particular Organization, move through: Organizations 
-   > orgDomain.
-2. updateOrg() function works similar to setOrg except only the fields which need to be 
-   updated are passed as parameters in the form of a JSON object.
-3. The getOrg() function is called to obtain the data of a particular doc by passing in 
-   the orgDomain as a parameter. 
-4. getOrgUseAppKey() function is called to fetch the data from the doc for the 
+1. **setOrg()** function is called with all the fields present in the firestore 
+   database. 
+   To get to the particular Organization, move through: <br>
+   Organizations > orgDomain.
+2. **updateOrg()** function works similar to setOrg except only the fields which need 
+   to be updated are passed as parameters in the form of a JSON object.
+3. The **getOrg()** function is called to obtain the data of a particular doc by 
+   passing in the orgDomain as a parameter. 
+4.** getOrgUseAppKey()** function is called to fetch the data from the doc for the 
    organization.
-5. setOrgRawData() function is called with all the fields present in firebase tools to 
-   get the particular organization -Organizations > orgDomain > 
-   RawData > AppDetails.
-6. updateOrgRawData() function works on which fields need to be updated in the form of 
-   a JSON object.
-7. getOrgRawData() function is called to get data of a particular organization.
+5. **setOrgRawData() **function is called with all the fields present in firebase 
+   tools to get the particular organization <br>
+   -Organizations > orgDomain > RawData > AppDetails.
+6. **updateOrgRawData()** function works on which fields need to be updated in the 
+   form of a JSON object.
+7. **getOrgRawData()** function is called to get data of a particular organization.
+
 ***
 
 
 ## TASKS
 The task API is used for creating new tasks , updating tasks , log work and deleting tasks. <br>
-The task API recides under the following structure:
-* Tasks.js :
-The tasks.js file is the entry point for all task related API calls. Every API call made is redirected to the tasks.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.
+The task API recides under the following structure: <br>
+* tasks.js :<br>
+The tasks.js file is the entry point for all task related API calls. Every API call made is redirected to the tasks.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.
-The onRequest() event has two arguments - request and response
-Request object gives you access to the properties of the HTTP request sent by the client
-Response object gives you a way to send a response back to the client.
+The onRequest() event has two arguments - request and response.
+     1. Request object gives you access to the properties of the HTTP request sent by the client
+     2. Response object gives you a way to send a response back to the client.
 The cors support is also enabled using the cors code block.
 The mode is fetched from the body of the data brought by the request and checked if the mode is ‘create’ , ‘edit’, ‘delete’ or ‘update log work’. 
 If the mode is ‘create’ the createNewTask(request, response) is called.
@@ -131,7 +135,7 @@ If it is ‘delete’ the deleteTask(request, response) is called.
 If it is ‘log’ the logWork(request, response) is called.
 
 
-* createTask.js :
+* createTask.js :<br>
 This is used to create a new task. The various functions required for creating a new task are imported using the require function:
 createSprintName: assigning the sprint in which tasks need to be completed.
 addActivity:  create task and gives details of task
@@ -147,7 +151,7 @@ Then the second promise is made , we have to assign the sprint in which tasks ne
 When API resolves all the promises and returns to UI and the task is created then return “ Task created successfully”  else return “ error creating task”.
 
 
-* deleteTask.js :
+* deleteTask.js :<br>
 
 The deleteTask.js is used to delete a particular task which was already created.The API receives all the data from task data sent by the user and it also computes new data which are required.In deleteTaskPromise promise, API tries to get the document AppKey=appKey from Organization. 
 Using getOrgUseAppKey. For each document it gets an Organization Domain.
@@ -156,7 +160,7 @@ Then in the 2nd promise, we will get the sprintId document from Sprints Collecti
 Then Update the above variables in the firestore.Call addActivity API. Resolve all promises and Return to UI. 
 If the task got deleted return “ deleted task successfully “ else return “ error deleting task “ .
 
-* editTask.js :
+* editTask.js :<br>
 editTask.js is used to edit the task.The API receives all the data from task data sent by the user and it also computes new data which are required.
 In editTaskPromise promise, get all the documents with AppKey = appKey in the Organizations collection. Using getOrgUseAppKey. For each item get the Organization Domain.
 If editedSprintNumber is not equal to previousId then in the first promise, get the task data from previousSprintId document of Sprints collection in Organization Domain document.After this, compute the new values of task data and Update the task data in firstore.
@@ -166,16 +170,16 @@ In the 3rd promise, get the taskId document from the tasks collection of the Org
 Then Update all the new task data in it and store it in firestore.Call addActivity API .Then Resolve all promises and return to UI. 
 If the task is updated successfully return “ edited task successfully “ else return “ error editing task “ 
 
-* logwork.js :
- logwork.js  is used to store the log data for tasks and store it in a firestore.
-In logTaskPromise promise, get all the documents with AppKey=appKey and get the organization domain from the document.Then in the first promise, get the document with taskId document in Tasks collection of Organization Domain document.
-Get the logWorkTotalTime and compute the new value of it.Then If status is completed, compute completion date.Then Update this data in the same document in the firestore.
-Then in the second promise, get the document with the AppDeatils document in the RawData collection of Organization Domain documents. Using getOrgUseAppKey. 
-Get the totalCompletedTask and totalUncompletedTask.Then If status is completed compute new values of the above variables.Then Update this data in the same document in the firestore.
-Then in the second promise, get a document with fullSprintId document in Sprints collection of Organization Domain document.
-Get the totalCompletedTask and totalUncompletedTask.Then If status is completed compute new values of the above variables.
-Then Update this data in the same document in the firestore.Call addActivity APIResolve all the promises and return to UI.
-If the work is logged return “ logged work successfully “ else return “ error logging work“ 
+* logwork.js :<br>
+ logwork.js  is used to store the log data for tasks and store it in a firestore. <br>
+In logTaskPromise promise, get all the documents with AppKey=appKey and get the organization domain from the document.Then in the first promise, get the document with taskId document in Tasks collection of Organization Domain document.<br>
+Get the logWorkTotalTime and compute the new value of it.Then If status is completed, compute completion date.Then Update this data in the same document in the firestore.<br>
+Then in the second promise, get the document with the AppDeatils document in the RawData collection of Organization Domain documents. Using getOrgUseAppKey. <br>
+Get the totalCompletedTask and totalUncompletedTask.Then If status is completed compute new values of the above variables.Then Update this data in the same document in the firestore.<br>
+Then in the second promise, get a document with fullSprintId document in Sprints collection of Organization Domain document.<br>
+Get the totalCompletedTask and totalUncompletedTask.Then If status is completed compute new values of the above variables.<br>
+Then Update this data in the same document in the firestore.Call addActivity APIResolve all the promises and return to UI.<br>
+If the work is logged return "logged work successfully" else return "error logging work" <br>
 
 * lib.js :
 setTask is called with all the fields present in the firestore database. To get to the particular task, move through:
@@ -185,18 +189,14 @@ updateTask works similar to setTask except only the fields which need to be upda
 getTask requires the orgDomain and taskId as the parameters and returns the task details corresponding to that particular taskId, if it exists.
 
 ***
+## PATCHES
+The patch API is used for updating the products as the updates are given in the form of patches.<br>
+The patch API reside under following structure:
 
-
-
-## Patches
-The patch API is used for updating the products as the updates are given in the form of patches.
-The patch API reside under following structure :-
-
-
-1.  patch.js :
+* patch.js : <br>
 The patch.js file is the entry point for all patch related API calls. Every API call made is redirected to the patch.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.
-The onRequest() event has two arguments - request and response
+The onRequest() event has two arguments - request and response.
 Request object gives you access to the properties of the HTTP request sent by the client
 Response object gives you a way to send a response back to the client.
 The cors support is also enabled using the cors code block.
@@ -207,58 +207,206 @@ If it is ‘patch3’ the patch3(request, response) is called.
 If it is ‘patch4’ the patch4(request, response) is called.
 If it is ‘parchModerator’ the patchModerator(request, response)is called.
     
-2. patchModerator.js :
-patchModerator.js file is used to create a patch document by using getPatchData , setPatch both the functions present in lib. 
-Then in the first promise we fetch a patch document by using getPatchData.
- If the patch is undefined then the setPatch function is called with all the fields present in the firestore database.
- After the promise resolve if the document is created then return “patch document created successfully “ or else “ error in creating patch document”
+* patchModerator.js :<br>
+  patchModerator.js file is used to create a patch document by using getPatchData , setPatch both the functions present in lib. <br>
+  Then in the first promise we fetch a patch document by using getPatchData.<br>
+  If the patch is undefined then the setPatch function is called with all the fields present in the firestore database.<br>
+  After the promise resolve if the document is created then return "patch document created successfully" or else "error in creating patch document"
 
-3. setPatch.js :
-setPatch.js file is used to create other patches.  By using getPatchData , setPatch both the functions present in lib. 
-We fetch data from patch1 using getPatchData if the patch is undefined , setPatch function is called to create patch1 which fixes all the counters of the team.  
-Now  We fetch data from patch2 using getPatchData if the patch is undefined , setPatch function is called to create patch2 which adds a new field to all the tasks with default value.
+* setPatch.js :<br>
+setPatch.js file is used to create other patches. By using getPatchData , setPatch both the functions present in lib. 
+We fetch data from patch1 using getPatchData if the patch is undefined , setPatch function is called to create patch1 which fixes all the counters of the team. <br>
+Now  We fetch data from patch2 using getPatchData if the patch is undefined , setPatch function is called to create patch2 which adds a new field to all the tasks with default value.<br>
 Now We fetch data from patch3 using getPatchData if the patch is undefined , setPatch function is called to create patch3 which allows the user to change a particular field in relevant tasks, enter field name and field value to get the task details.
 
-4. lib.js : <br>
- The lib.js file is the only place within the API where the db is accessed. This db is exported from the lib.js within the application folder.
-setPatch() function is called with all the fields present in the firestore database and to create a patch. 
-updatePatchData() works similar to setTask() except only the fields which need to be updated are passed as parameters in the form of a JSON object.
-getPatchData() function is called to check if the patch exists or not.
+* lib.js : <br>
+  1. setPatch() function is called with all the fields present in the firestore database and to create a patch. 
+  2. updatePatchData() works similar to setTask() except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+  3. getPatchData() function is called to check if the patch exists or not.
 
-5. patch1.js :
-Patch1.js  file is used to fix counters of all the sprints and teams . 
-First the firebase-firestore is set up using admin access. Then in the first promise we will fetch orgDomain and teamId data to get to the teamDoc using getTeamUseTeamId and log “executing promise 1 of patch 1.” If the total sprint is 0, call createSprintId .  Now create Backlog and Deleted with Default Values if they don't exist by using createBacklogAndDeleted. Now call sprintCounters.
-Then in promise 2 we have to assign task to team through ,
-Organization -> orgDomain -> tasks -> teamId -> team
-Then log “executing promise 2 of patch 1”
-Then call updateTeamDetails to update the JSON file here.
-If both promises are resolved then return “patch1 executed successfully”. And do updatePatchData to log “counters updated” or else log “error occurred in updating counters”.
-Now call function sprintCounters , if it shows the added sprint then show status “completed” or else updateSprint to resolve the promise.
-Now call function createSprintId , if it shows sprint no. -1 then return “Backlog” and if sprint no. is -2 then return “deleted” 
-Now call createBackLogAndDeleted if the doc does not exist then do setSprint and resolve the promise.
+* patch1.js :<br>
+Patch1.js  file is used to fix counters of all the sprints and teams . <br>
+First the firebase-firestore is set up using admin access. Then in the first promise we will fetch orgDomain and teamId data to get to the teamDoc using getTeamUseTeamId and log “executing promise 1 of patch 1.” If the total sprint is 0, call createSprintId . Now create Backlog and Deleted with Default Values if they don't exist by using createBacklogAndDeleted. Now call sprintCounters.<br>
+Then in promise 2 we have to assign task to team through,<br>
+Organization > orgDomain > tasks > teamId > team <br>
+Then log “executing promise 2 of patch 1” <br>
+Then call updateTeamDetails to update the JSON file here.<br>
+If both promises are resolved then return “patch1 executed successfully”. And do updatePatchData to log “counters updated” or else log “error occurred in updating counters”.<br>
+Now call function sprintCounters , if it shows the added sprint then show status “completed” or else updateSprint to resolve the promise.<br>
+Now call function createSprintId , if it shows sprint no. -1 then return “Backlog” and if sprint no. is -2 then return “deleted” <br>
+Now call createBackLogAndDeleted if the doc does not exist then do setSprint and resolve the promise.<br>
 
-6. patch2.js:
-patch2.js file is used to add a new field to all the tasks with a default value. In first promise we have to get to the task through 
-Organization -> orgDomain -> Tasks -> task. And log executing promise 1 of patch2. And call update tasks .
-After the promise is resolved, show “OK , patch2 is executed”.
-And call updatePatchData to get orgDomain and uid.
-If everything goes well log “counters updated” or else log “patch error in updating counters”.
+* patch2.js:<br>
+patch2.js file is used to add a new field to all the tasks with a default value. In first promise we have to get to the task through <br>
+Organization > orgDomain > Tasks > task. And log executing promise 1 of patch2. And call update tasks .<br>
+After the promise is resolved, show “OK , patch2 is executed”.<br>
+And call updatePatchData to get orgDomain and uid. <br>
+If everything goes well log “counters updated” or else log “patch error in updating counters”. <br>
 
-7. patch3.js:
+* patch3.js:<br>
 patch3.js file is used to allow the user to change a particular field in relevant tasks, enter field name and field value to get the task details. In first promise we have to get to the field value through 
 Organization -> orgDomain -> Tasks -> oldFieldValue -> task. And log executing promise 1 of patch3. And call updateTask .
 After the promise is resolved, show “OK , patch3 is executed”.
 And call updatePatchData to get orgDomain and uid.
 If everything goes well log “updated” or else log “patch error in updating value”.
 
-8. patch4.js: <br>
+* patch4.js: <br>
 patch4.js file is used to update the uid of previous activities. In promise 1 we get to the activities through Organization> orgDomain > Activity > activities.
  call updateActivities to get to the actions through Organization >orgDomain > Activity > activityId > Action > actions .
  And log “activity length is” if the length is greater than 0 then log “Action” “for Activity” . Then call updateAction to get uid .
 After the promise is resolved successfully , show “ok , patch4 executed” and “activities updated” else show “patch error in updating activities.”
 
-9. patch5.js:
-It updates the user's Id(UId) to a new value if there’s no uid before or if the user updates it
+* patch5.js:<br>
+It updates the user's Id(UId) to a new value if there’s no uid before or if the user updates it.
+
+## PERFORMANCE CHART
+The performanceChart API is used to display performance charts and sprint evaluation graphs. <br>
+The performanceChart API reside under following structure: <br>
+* getUserPerformanceChartData takes input data such as sprint number,assignee,etc.
+* performanceChart.js provides various charts and graphs according to the situation.
+* performanceChartData.js 
+
+
+***
+## SPRINTS
+
+The Sprints API is used for creating, updating, setting, and getting sprints. The Sprints API reside in the following structure:
+
+* sprints.js:
+The sprints.js file is the entry point for all sprint related API calls. Every API call made is redirected to the sprints.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.
+The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.
+The onRequest() event has two arguments - request and response
+Request object gives you access to the properties of the HTTP request sent by the client
+Response object gives you a way to send a response back to the client.
+The cors support is also enabled using the cors code block.
+The mode is fetched from the body of the data brought by the request and checked if the mode is ‘create’ or ‘update’. If ‘create’ the createNewSprint(request, response) is called, else if it is ‘update’ the updateSprintStatus(request, response) is called. 
+
+* createNewSprint.js:
+This is used to create a new sprint. The various functions required for creating a new sprint are imported using the require function:
+createSprintName - used to create the name of the sprint.
+ If the sprintId is -1, the sprint is under backlog.
+ If the sprintId is -2 is deleted. 
+Else the sprintName is ‘S’ + sprintId.
+getSprint, setSprint, updateSprint - functions present in lib.js
+getOrgUseAppKey - obtain the organization where AppKey is equal to the one passed.
+getTeamUseTeamId - obtain the Team Name using the Team Id.
+updateTeamDetails - function present in ../teams/lib to update the details of a team.
+All the details passed in through the body of the request are stored in variables for easy access.
+The teamName is obtained using the getTeamUseTeamId( ) function and the getSprint(orgDomain, teamName, newSprintIdString) is called to check if the sprint is undefined or not.
+ If the sprint is undefined the setSprint( ) function is called with all the required details as parameters. Else, the updateSprint( ) is called. The promise is now returned to the point of calling the createNewSprint.
+If the Sprint is created successfully, return ‘Sprint Created Successfully’ else return ‘Error Creating Sprint’.
+
+* updateSprintStatus.js:
+The updateSprintStatus works very similar to createNewSprint. The sprintStatus is obtained from the body of the request along with the currentSprintName, appKey and teamId.
+ We obtain the team as well as organization and create a json named updateSprintStatusInputJson. This json is passed to the updateSprint function present in lib.js.
+If the update is made successfully the promise is returned along with the message ‘Sprint updated successfully’. Else the error is returned along with ‘Error Updating Sprint’.
+
+* lib.js:
+There are three functions present within the lib.js:
+* setSprint() function is called with all the fields present in the firestore 
+  database. To get to the particular sprint, move through: <br>
+  > Organizations > orgDomain >Teams > teamName >Sprints > SprintName.
+Here, the fields are set to the values passed as parameters and a promise is returned.
+updateSprint function works similar to setSprint except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+Lastly, the getSprint function is called to obtain the data of a particular sprint by passing in the sprintName as parameter. If the sprint exists, the sprint data is returned in the form of a promise.
+
+***
+## TEAMS
+The Teams API is used for various functions including: <br>
+* setTeam - for setting details of new team
+* updateTeamDetails - update Team Details with given parameters
+* getTeam - fetch Team Details using Team Name
+* getTeamUseTeamId - get Team Name using Team Id
+* createTeam - for creating a new team with given details
+* updateTeam - for updating the team details (this uses updateTeamDetails and getTeam)
+* addMember - for adding a new member to the team
+* removeMember - for removing an existing member from the team.
+
+***
+## USERS
+The Users API is used for creating, updating, setting, and getting sprints. The Users API reside in the following structure: <br>
+
+* users.js:
+The users.js file is the entry point for all team related API calls. Every API call made is redirected to the users.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.
+The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.
+The onRequest() event has two arguments - request and response
+1. Request object gives you access to the properties of the HTTP request sent by the client
+2. Response object gives you a way to send a response back to the client. <br>
+The cors support is also enabled using the cors code block. <br>
+The mode is fetched from the body of the data brought by the request and checked if the mode is: <br>
+If the mode is ‘create’ the createNewUser(request, response) is called. <br>
+If it is ‘update’ the updateUser(request, response) is called. <br>
+If it is ‘update-theme’ the updateTheme(request, response) is called. <br>
+If it is ‘verify’ the verifyUser(request, response) is called. <br>
+
+* createNewUser.js:
+This is used to create a new user. The various functions required for creating a new user are imported using the require function:
+   1. setApplication - for setting details of the application
+   2. getApplicationData - for fetching the details of a particular application
+   3. setUser, getUser - functions defined in lib.js
+
+All the details passed in through the body of the request are stored in variables for easy access. <br>
+Using the userId that is passed, a new user is created using the setUser function. After successful creation, the user is logged in to the application and the result is ‘User Logged In Successfully’. Else it is ‘Error LogIn/SignUp User’.
+
+* updateUser.js:
+This is used to update an existing user. The various functions required for updating an user are imported using the require function:
+updateUser - function defined in lib.js
+All the details passed in through the body of the request are stored in variables for easy access. <br>
+The details to be updated are bundled into a JSON object and this, along with the UserId is passed as parameters when calling the updateUser function. <br>
+This function updates the user details and if successful returns ‘User Profile updated successfully’ else it returns ‘Error’.
+
+
+* addUserEmail.js:
+This function is used to send a verification email to a user. The various functions required for updating an user are imported using the require function: <br>
+sendMail - function defined in ../email/lib.js - this send an email to the user in the given template format. <br>
+All the details passed in through the body of the request are stored in variables for easy access. <br>
+And these details are passed in to the sendMail function and the result returned is ‘0’ if the mail is successfully sent or it returns ‘Error’. <br>
+
+* updateDateOfJoining.js:
+This function is used to update the date of joining for a particular user. The various functions required for updating the date of joining are imported using the require function: <br>
+     1. updateUser, getUserUseEmail - functions defined in lib.js
+     2. The updateDateOfJoining accepts two parameters - memberEmail and date(new date 
+         to be updated). The getUserUseEmail function is used to obtain the user’s id 
+         using the memberEmail. 
+     3. Using the UserId, if the previousDateOfJoining is null, the DateOfJoining is 
+        updated to the new date and added to a JSON object. The updateUser function is 
+        called by passing the UserId and the JSON object just created. 
+The result is returned in the form of a Promise.
+
+* updateTheme.js:
+This function is used to update the theme of the application. The various functions required for updating the theme are imported using the require function:
+      1. updateUser - function defined in lib.js
+         All the details passed in through the body of the request are stored in 
+         variables for easy access.<br>
+The appTheme is bundled into a JSON object. This object along with the UserId, is passed as parameters in the updateUser function call and the response is returned. If the theme is not updated successfully the error is returned as response.
+
+* verifyUser.js:
+This function is used to verify a user upon login. The various functions required for verifying the user are imported using the require function:
+1. getOrg - function to retrieve the organization the user belongs to by passing the 
+            orgDomain.
+2. getTeam - function to retrieve the team the user belongs to by passing the 
+            orgDomain and the teamName
+3. getUserUseEmail, updateUser - functions defined in lib.js <br>
+
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+Using the getTeam function we obtain the details of the team the user is in. In the team, if the user is present in teamMembers, we use getOrg to obtain the organization the user is in. <br>
+The organization and the team the user is in, is updated using a JSON object which is passed into the updateUser function. <br>
+If this verifying process is completed successfully, the response is returned as ‘User Verified Successfully’ else it is returned as ‘Error’. <br>
+
+* lib.js:
+The following functions are present within the lib.js file:
+1. setUser is called with all the fields present in the firestore database. To get to the particular user, move through: <br>
+> Users > Uid
+Here, the fields are set to the values passed as parameters and a promise is returned.
+2. updateUser works similar to setTeam except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+3. getUser requires the Uid (UserId) as the parameter and returns the user details corresponding to that particular Uid, if it exists.
+4. getUserUseEmail requires the user’s email as the parameter and this returns the details of the user corresponding to that email.
+
+
+***
+
+
+
 
 
 
