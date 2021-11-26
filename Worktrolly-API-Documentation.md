@@ -14,83 +14,79 @@ The lib.js file is the only place within the API where the db is accessed. This 
 
 ***
 
-## APPLICATION 
+## 1. APPLICATION 
 
 Application API is used for the basic data of the app.The data in here is used a total of are created and completed by different users and teams.<br> 
 The Application API resides in the following structure:<br>
 It contains of only one file:<br>
-#### Lib.js <br>
+### Lib.js <br>
 The following functions are present within the lib.js- <br>
 
- 1. **setApplication()** <br>
-           collects information and stores in the given properties which are then stored in firebase. It then returns a promise.
-2. **updateApplication()**<br> function works similar to setApplication() except only the fields which need to be updated are passed as parameters in the 
-   form of a JSON object.
-3. **getApplication()** <br> function is called to obtain the data of the app.If the doc 
-          exists, the doc data is returned in the form of a promise.
-4. **createSprintName()** <br> function creates a sprint name by taking 
-          sprintId as a parameter.
-      * If sprintId is -1 then it returns “Backlog”
-      * If sprintId is -2 then it returns “Deleted”
-      * Else it returns the sprint number.
+#### 1. setApplication() <br>
+collects information and stores in the given properties which are then stored in firebase. It then returns a promise.
+#### 2. updateApplication() <br>
+function works similar to setApplication() except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+#### 3. getApplication() <br>
+function is called to obtain the data of the app.If the doc exists, the doc data is returned in the form of a promise.
+#### 4. createSprintName() <br>
+function creates a sprint name by taking sprintId as a parameter.
+* If sprintId is -1 then it returns “Backlog”
+* If sprintId is -2 then it returns “Deleted”
+* Else it returns the sprint number.
 
 ***
 
-## ACTIVITY 
+## 2. ACTIVITY
 
 The activity API is used for various functions such as addActivity, getActivity, etc.<br>
 The Activity API reside in the following structure:<br>
 It consists of the following files:<br>
-#### addActivity.js <br>
+### addActivity.js <br>
 This file basically deals with the organization's activity collection in the database and helps in tracking the actions taken on every task.<br> 
-The **addActivity()**  function has various arguments.
-A new promise is created to store getActivities, if activityDoc is not undefined then the activity gets updated in updateActivities(),else set new activity using setActivities().<br>
-Then the promise is returned with a message or an error depending on the case.<br>
-A new function createActivityId with argument actionId returns the latest activityId.<br>
+The **addActivity()** function has various arguments.
+* A new promise is created to store getActivities, if activityDoc is not undefined then the activity gets updated in updateActivities(),else set new activity using setActivities().<br>
+* Then the promise is returned with a message or an error depending on the case.<br>
+* A new function createActivityId with argument actionId returns the latest activityId.<br>
 
-#### lib.js
+### lib.js
 There are four functions in this file:<br>
 
-1. **setActivities()** <br>
-is called with all the fields present in the firestore database.Here, the fields are set to the values that are passed as parameters and a promise is returned.
-2. **updateActivities()** <br>
- works similar to setActivities. The only difference is that here, the fields which need to be updated are passed as parameters in the form of a JSON object.
-3. **getActivities()** <br>
-requires the orgDomain , taskId as the parameters and returns the activity details corresponding to that particular parameter , if it exists. It then returns a promise.
-4. **setAction()** <br>
-   is called with all the fields present in the firestore database.Here, the fields are set to the values that are passed as parameters and a promise 
-   returned.
+#### 1. setActivities() <br>
+Is called with all the fields present in the firestore database.Here, the fields are set to the values that are passed as parameters and a promise is returned.
+#### 2. updateActivities() <br>
+Works similar to setActivities. The only difference is that here, the fields which need to be updated are passed as parameters in the form of a JSON object.
+#### 3. getActivities() <br>
+Requires the orgDomain , taskId as the parameters and returns the activity details corresponding to that particular parameter , if it exists. It then returns a promise.
+#### 4. setAction() <br>
+Is called with all the fields present in the firestore database.Here, the fields are set to the values that are passed as parameters and a promise returned.
 
 ***
 
-
-## EMAIL
+## 3. EMAIL
 When a new member is to be added to a team, email API generates an email that will be sent to the person as an invite to join the team. <br>
 
 The email API resides in the following structure:
 <br>
-#### lib.js
+### lib.js
 There is only one function in this file.<br>
-1. **sendMail()** <br> function accepts arguments related to information which is required to generate an invitation email.A promise is returned at the end.
+#### 1. sendMail() <br> function accepts arguments related to information which is required to generate an invitation email.A promise is returned at the end.
 
 ***
 
-## ORGANIZATION
+## 4. ORGANIZATION
 The Organization API is used for creating and updating Organizations and also to get and update applications.<br>
 The Organization API resides under the following structure:<br>
 
-#### organization.js :
+### organization.js :
 The organization.js file is the starting point for all API calls related to organisations. Every call to the API is forwarded to the organization.js file. The required functions are imported using the require function.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the **onRequest()** event.<br>
 The onRequest() event has two arguments - <br>
-1. **Request** object gives you access to the properties of the HTTP request sent by 
-   the client.
+1. **Request** object gives you access to the properties of the HTTP request sent by the client.
 2. **Response** object gives you a way to send a response back to the client.<br>
-   The mode is fetched from the body of the data brought by the request and checked if 
-   the mode is ‘create’ .
+The mode is fetched from the body of the data brought by the request and checked if the mode is ‘create’.
 To create the createOrg(request, response) is called.
 
-#### createOrg.js
+### createOrg.js
 In this an organization is auto setup using firebase tools and  fetch application data and update applications.<br>
 1. **setOrg , getOrg ** - functions present in lib.js.
 2. **getOrgRawData** - fetch the organization data.
@@ -103,33 +99,25 @@ In second promise, similarly it checks if AppDeatails document exist in raw data
 If not it creates a new one and also updates(increments) the TotalNumberOfOrganization in Appdetails of Raw Collection which is not under OrganizationDomain Document.Then Firestore resolves the second promise. API resolves all promises and returns to UI. 
 If the organization is created successfully return "Created Organization Successfully" else return "Error Creating Organization".<br>
 
-#### lib.js:     
+### lib.js:     
 There are seven functions present in lib.js.
 
-1. **setOrg()** <br> function is called with all the fields present in the firestore 
-   database. <br>
-   To get to the particular Organization, move through: <br>
-   Organizations > orgDomain.
-2. **updateOrg()** <br> function works similar to setOrg except only the fields which need 
-   to be updated are passed as parameters in the form of a JSON object.
-3. The **getOrg()** <br> function is called to obtain the data of a particular doc by 
-   passing in the orgDomain as a parameter. 
-4.** getOrgUseAppKey()** <br> function is called to fetch the data from the doc for the 
-   organization.
-5. **setOrgRawData()** <br> function is called with all the fields present in firebase 
-   tools to get the particular organization <br>
+#### 1. setOrg() <br> function is called with all the fields present in the firestore database. <br>
+To get to the particular Organization, move through: <br> Organizations > orgDomain.
+#### 2. updateOrg() <br> function works similar to setOrg except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+#### 3. The getOrg() <br> function is called to obtain the data of a particular doc by passing in the orgDomain as a parameter. 
+#### 4. getOrgUseAppKey() <br> function is called to fetch the data from the doc for the organization.
+#### 5. setOrgRawData() <br> function is called with all the fields present in firebase tools to get the particular organization <br>
    -Organizations > orgDomain > RawData > AppDetails.
-6. **updateOrgRawData()** <br> function works on which fields need to be updated in the 
-   form of a JSON object.
-7. **getOrgRawData()** <br> function is called to get data of a particular organization.
+#### 6. updateOrgRawData() <br> function works on which fields need to be updated in the form of a JSON object.
+#### 7. getOrgRawData() <br> function is called to get data of a particular organization.
 
 ***
 
-
-## TASKS
+## 5. TASKS
 The task API is used for creating new tasks , updating tasks , log work and deleting tasks. <br>
 The task API recides under the following structure: <br>
-#### tasks.js :
+### tasks.js :
 The tasks.js file is the entry point for all task related API calls. Every API call made is redirected to the tasks.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event. <br>
 The **onRequest()** event has two arguments - request and response.
