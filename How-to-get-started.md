@@ -12,10 +12,11 @@
 4. Check the upstream: `git remote -v`   
 
 ## How to contribute:
-1. Create a branch: `git branch <your branch name>`
-2. Check out your branch: `git checkout <your branch name>`
-3. Make changes and commit them: `git commit -a`
-4. Push your changes:  `git push --set-upstream origin <your branch name>`
-5. Create a pull request.
+1. Pull the changes from upstream: `git pull upstream dev-angular`
+2. Create a branch: `git branch <your branch name>`
+3. Check out your branch: `git checkout <your branch name>`
+4. Make changes and commit them: `git commit -a`
+5. Push your changes:  `git push --set-upstream origin <your branch name>`
+6. Create a pull request.
 
 
