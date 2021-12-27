@@ -19,4 +19,5 @@
 5. Push your changes:  `git push --set-upstream origin <your branch name>`
 6. Create a pull request.
 
-
+## How to pull changes:
+1. `git pull upstream <name of upstream branch>`
