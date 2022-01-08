@@ -298,23 +298,29 @@ The teamName is obtained using the **getTeamUseTeamId( )** function and the **ge
 If the sprint is undefined the setSprint( ) function is called with all the required details as parameters. Else, the updateSprint( ) is called. The promise is now returned to the point of calling the createNewSprint(). <br>
 If the Sprint is created successfully, return **"Sprint Created Successfully"** else return **"Error Creating Sprint"**.
 
-#### updateSprintStatus.js:
+### updateSprintStatus.js:<br>
 The updateSprintStatus works very similar to createNewSprint. The sprintStatus is obtained from the body of the request along with the currentSprintName, appKey and teamId. <br>
  We obtain the team as well as organization and create a json named updateSprintStatusInputJson. This json is passed to the updateSprint function present in lib.js. <br>
-If the update is made successfully the promise is returned along with the message ‘Sprint updated successfully’. Else the error is returned along with ‘Error Updating Sprint’. <br>
+If the update is made successfully the promise is returned along with the message **"Sprint updated successfully"**. Else the error is returned along with **"Error Updating Sprint"**. <br>
 
-#### lib.js:
+### lib.js:<br>
+
+The lib.js file is the only place within the API where the db is accessed. This db is exported from the lib.js within the application folder.
 There are three functions present within the lib.js:
-1.  **setSprint()** function is called with all the fields present in the firestore 
+    1. setSprint()
+    2. updateSprint()
+    3. getSprint()
+
+* **setSprint()** function is called with all the fields present in the firestore 
   database. To get to the particular sprint, move through: <br>
-  > Organizations > orgDomain >Teams > teamName >Sprints > SprintName.
+  > Organizations > orgDomain >Teams > teamName >Sprints > SprintName.<br>
 Here, the fields are set to the values passed as parameters and a promise is returned. <br>
-updateSprint function works similar to setSprint except only the fields which need to be updated are passed as parameters in the form of a JSON object.
-Lastly, the getSprint function is called to obtain the data of a particular sprint by passing in the sprintName as parameter. If the sprint exists, the sprint data is returned in the form of a promise.
+* **updateSprint()** function works similar to setSprint except only the fields which need to be updated are passed as parameters in the form of a JSON object.<br>
+* Lastly, the **getSprint()** function is called to obtain the data of a particular sprint by passing in the sprintName as parameter. If the sprint exists, the sprint data is returned in the form of a promise.<br>
 
 ***
 
-## TEAMS
+## 9. TEAMS
 The Teams API is used for various functions including: <br>
 1.  **setTeam **- for setting details of new team
 2.  **updateTeamDetails** - update Team Details with given parameters
@@ -325,85 +331,144 @@ The Teams API is used for various functions including: <br>
 7.  **addMember** - for adding a new member to the team
 8.  **removeMember ** - for removing an existing member from the team.
 
+### teams.js:<br>
+
+The teams.js file is the entry point for all team related API calls. Every API call made is redirected to the teams.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
+The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.<br>
+The onRequest() event has two arguments - request and response
+    * Request object gives you access to the properties of the HTTP request sent by the client
+    * Response object gives you a way to send a response back to the client.<br>
+
+The cors support is also enabled using the cors code block.
+
+The mode is fetched from the body of the data brought by the request and checked if the mode is **"create" , "update", "add-member" or "remove-member"**. 
+    * If the mode is **"create**" the **createTeam(request, response)** is called.
+    * If it is **"update"** the **updateTeam(request, response)** is called. 
+    * If it is **"add-member"** the **addMember(request, response)** is called.
+    * If it is **"remove-member"** the **removeMember(request, response)** is called.<br>
+
+### createTeam.js:<br>
+This is used to create a new team. The various functions required for creating a new team are imported using the require function:<br>
+* **firebase-admin()** - for CRUD operations from an Admin perspective
+* **setTeam, getTeam()** - functions present in lib.js
+* **getOrg()** - for obtaining organization’s data by passing orgDomain
+* **updateOrg()** - for updating organization’s data 
+* **setSprint()** - for setting of sprint details<br>
+
+
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+The organization is updated with the new teamId of the team to be created. This is done using **getOrg()** and **updateOrg()**. <br>
+Using getTeam we determine if the team already exists or not. If it returns undefined the team doesn’t exist and therefore the **setTeam()** is called to create and set the new team.<br>
+However if the **getTeam()** doesn’t return undefined, this indicates the team already exists and the result is **"Error: Team Exists! Use update team"**. The result is returned in the form of a promise.<br>
+Since this is a new team, the sprints (backlog, deleted) for this team are also defined. If everything works, the result is **"Team Created Successfully"** else it is **"Error Creating Team"**.
+
+### updateTeam.js:<br>
+This is used to update an existing team. The various functions required for updating the team are imported using the require function:
+**updateTeamDetails()**, **getTeam()** - functions present in lib.js<br>
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+Using **getTeam()** we determine if the team already exists or not. If it doesn’t return undefined, the team exists and therefore the **updateTeam()** works successfully and the result is **"Team Updated Successfully"**.<br>
+However if the **getTeam()** returns undefined, this indicates the team doesn’t exist and the result is **"Error: Team doesn't exist"**. The result is returned in the form of a promise.<br>
+
+### addMembers.js:<br>
+This is used to add a member to a team. The various functions required for adding member are imported using the require function:<br>
+    * **updateTeamDetails()** - functions present in lib.js
+    * **sendVerificationEmail()** - for sending the added member a verification mail.<br>
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+The ‘add’ variable stores the member to be added. This variable is checked to see if it is an empty string. If not, the add variable is pushed into teamMembers. <br>
+The teamMembers are made as a JSON object. <br>
+The **updateTeamDetails()** and **sendVerification()** functions are called and the result is **"Member added Successfully"**. If the add variable is empty the result is **"Member not found"** and the result is returned as a response. <br>
+
+### removeMember.js:<br>
+The email of the team member to be removed will be passed through the request. The index of this is stored in the ‘index’ variable. <br>
+If the index is not -1, the splice method is used for removing the member’s email from the team. The splice method accepts two parameters - the starting index and the number of items to be deleted. <br>
+The team is now updated by using the **updateTeamDetails()** and the result is **"Member removed Successfully"**. If the removal is not successful, or if the index passed is -1, the result will be **"Error while removing member"**. The result is returned in the response. <br>
+
+### lib.js:<br>
+
+The lib.js file is the only place within the API where the db is accessed. This db is exported from the lib.js within the application folder.<br>
+
+There are four functions present within the lib.js:<br>
+* **setTeam()** is called with all the fields present in the firestore database. To get to the particular team, move through:<br>
+    > Organizations > orgDomain >Teams > teamName <br>
+    Here, the fields are set to the values passed as parameters and a promise is returned.<br>
+* **updateTeamDetails()** works similar to **setTeam()** except only the fields which need to be updated are passed as parameters in the form of a JSON object.<br>
+* **getTeam()** requires the orgDomain and teamName as the parameters and returns the team details corresponding to that particular teamName, if it exists.<br>
+* **getTeamUseTeamId()** is a function that requires the orgDomain and teamId as the parameters. This is used to fetch the team details using the teamId. 
+
+
 ***
-## USERS
+
+## 10. USERS
 The Users API is used for creating, updating, setting, and getting sprints. The Users API reside in the following structure: <br>
 
-#### users.js:
+### users.js:<br>
 The users.js file is the entry point for all team related API calls. Every API call made is redirected to the users.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event. <br>
 The onRequest() event has two arguments - request and response <br>
-1. **Request** object gives you access to the properties of the HTTP request sent by the client.
-2. **Response** object gives you a way to send a response back to the client. <br>
+    * **Request** object gives you access to the properties of the HTTP request sent by the client.
+    * **Response** object gives you a way to send a response back to the client. <br>
 The cors support is also enabled using the cors code block. <br>
 The mode is fetched from the body of the data brought by the request and checked if the mode is: <br>
-If the mode is ‘create’ the createNewUser(request, response) is called. <br>
-If it is ‘update’ the updateUser(request, response) is called. <br>
-If it is ‘update-theme’ the updateTheme(request, response) is called. <br>
-If it is ‘verify’ the verifyUser(request, response) is called. <br>
+    * If the mode is **"create"** the **createNewUser(request, response)** is called. <br>
+    * If it is **"update"** the **updateUser(request, response)** is called. <br>
+    * If it is **"update-theme"** the **updateTheme(request, response)** is called. <br>
+    * If it is **"verify"** the **verifyUser(request, response)** is called. <br>
 
-#### createNewUser.js:
+### createNewUser.js:<br>
 This is used to create a new user. The various functions required for creating a new user are imported using the require function:
-   1. **setApplication** - for setting details of the application
-   2. **getApplicationData** - for fetching the details of a particular application
-   3. **setUser, getUser** - functions defined in lib.js
+   * **setApplication()** - for setting details of the application
+   * **getApplicationData()** - for fetching the details of a particular application
+   * **setUser(), getUser()** - functions defined in lib.js
 
 All the details passed in through the body of the request are stored in variables for easy access. <br>
-Using the userId that is passed, a new user is created using the setUser function. After successful creation, the user is logged in to the application and the result is ‘User Logged In Successfully’. Else it is ‘Error LogIn/SignUp User’. <br>
+Using the userId that is passed, a new user is created using the setUser function. After successful creation, the user is logged in to the application and the result is **"User Logged In Successfully"**. Else it is **"Error LogIn/SignUp User"**. <br>
 
-#### updateUser.js:
+### updateUser.js:<br>
 This is used to update an existing user. The various functions required for updating an user are imported using the require function:
-1. **updateUser **- function defined in lib.js
+    * **updateUser **- function defined in lib.js
 All the details passed in through the body of the request are stored in variables for easy access. <br>
-The details to be updated are bundled into a JSON object and this, along with the UserId is passed as parameters when calling the updateUser function. <br>
-This function updates the user details and if successful returns ‘User Profile updated successfully’ else it returns ‘Error’.
+The details to be updated are bundled into a JSON object and this, along with the UserId is passed as parameters when calling the **updateUser()** function. <br>
+This function updates the user details and if successful returns **User Profile updated successfully"** else it returns **"Error"**.
 
 
-#### addUserEmail.js:
+### addUserEmail.js:<br>
 This function is used to send a verification email to a user. The various functions required for updating an user are imported using the require function: <br>
-sendMail - function defined in ../email/lib.js - this send an email to the user in the given template format. <br>
+    * **sendMail()** - function defined in ../email/lib.js - this send an email to the user in the given template format. <br>
 All the details passed in through the body of the request are stored in variables for easy access. <br>
-And these details are passed in to the sendMail function and the result returned is ‘0’ if the mail is successfully sent or it returns ‘Error’. <br>
+And these details are passed in to the sendMail function and the result returned is ‘0’ if the mail is successfully sent or it returns **"Error"**. <br>
 
-#### updateDateOfJoining.js:
+### updateDateOfJoining.js:<br>
 This function is used to update the date of joining for a particular user. The various functions required for updating the date of joining are imported using the require function: <br>
-     1.** updateUser, getUserUseEmail** - functions defined in lib.js
-     2. The **updateDateOfJoining** accepts two parameters - memberEmail and date(new date 
-         to be updated). The **getUserUseEmail** function is used to obtain the user’s id 
-         using the memberEmail. 
-     3. Using the UserId, if the previousDateOfJoining is null, the DateOfJoining is 
-        updated to the new date and added to a JSON object. The updateUser function is 
-        called by passing the UserId and the JSON object just created. 
+     * ** updateUser, getUserUseEmail** - functions defined in lib.js<br>
+The **updateDateOfJoining** accepts two parameters - memberEmail and date(new date to be updated). The **getUserUseEmail()** function is used to obtain the user’s id using the memberEmail. <br>
+Using the UserId, if the previousDateOfJoining is null, the DateOfJoining is updated to the new date and added to a JSON object. The updateUser function is called by passing the UserId and the JSON object just created. 
 The result is returned in the form of a Promise.
 
-#### updateTheme.js:
+### updateTheme.js:<br>
 This function is used to update the theme of the application. The various functions required for updating the theme are imported using the require function: <br>
-      1. **updateUser** - function defined in lib.js
-         All the details passed in through the body of the request are stored in 
-         variables for easy access.<br>
-The appTheme is bundled into a JSON object. This object along with the UserId, is passed as parameters in the updateUser function call and the response is returned. If the theme is not updated successfully the error is returned as response.
+      * **updateUser()** - function defined in lib.js<br>
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+The appTheme is bundled into a JSON object. This object along with the UserId, is passed as parameters in the updateUser function call and the response is returned. If the theme is not updated successfully the error is returned as response.<br>
 
-#### verifyUser.js:
+### verifyUser.js:<br>
 This function is used to verify a user upon login. The various functions required for verifying the user are imported using the require function: <br>
-1. **getOrg** <br>function to retrieve the organization the user belongs to by passing the 
-            orgDomain.
-2.**getTeam** <br>function to retrieve the team the user belongs to by passing the 
-            orgDomain and the teamName
-3. **getUserUseEmail, updateUser** <br> functions defined in lib.js <br>
+    * **getOrg()** function to retrieve the organization the user belongs to by passing the orgDomain.
+    * **getTeam()** function to retrieve the team the user belongs to by passing the orgDomain and the teamName
+    * **getUserUseEmail(), updateUser()** functions defined in lib.js <br>
 
 All the details passed in through the body of the request are stored in variables for easy access.<br>
-Using the getTeam function we obtain the details of the team the user is in. In the team, if the user is present in teamMembers, we use getOrg to obtain the organization the user is in. <br>
-The organization and the team the user is in, is updated using a JSON object which is passed into the updateUser function. <br>
-If this verifying process is completed successfully, the response is returned as ‘User Verified Successfully’ else it is returned as ‘Error’. <br>
+Using the getTeam function we obtain the details of the team the user is in. In the team, if the user is present in teamMembers, we use **getOrg()** to obtain the organization the user is in. <br>
+The organization and the team the user is in, is updated using a JSON object which is passed into the **updateUser()** function. <br>
+If this verifying process is completed successfully, the response is returned as **"User Verified Successfully"** else it is returned as **"Error"**. <br>
 
-#### lib.js:
+### lib.js:<br>
 The following functions are present within the lib.js file:
-1. **setUser** is called with all the fields present in the firestore database. To get to the particular user, move through: <br>
-   > Users > Uid
+    * **setUser()** is called with all the fields present in the firestore database. To get to the particular user, move through: <br>
+   > Users > Uid <br>
 Here, the fields are set to the values passed as parameters and a promise is returned.
-2. **updateUser** works similar to setTeam except only the fields which need to be updated are passed as parameters in the form of a JSON object.
-3. **getUser** requires the Uid (UserId) as the parameter and returns the user details corresponding to that particular Uid, if it exists.
-4. **getUserUseEmail** requires the user’s email as the parameter and this returns the details of the user corresponding to that email.
+    * **updateUser()** works similar to **setTeam()** except only the fields which need to be updated are passed as parameters in the form of a JSON object.
+    * **getUser()** requires the Uid (UserId) as the parameter and returns the user details corresponding to that particular Uid, if it exists.
+    * **getUserUseEmail()** requires the user’s email as the parameter and this returns the details of the user corresponding to that email.
 
 
 ***
