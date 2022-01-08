@@ -322,26 +322,26 @@ Here, the fields are set to the values passed as parameters and a promise is ret
 
 ## 9. TEAMS
 The Teams API is used for various functions including: <br>
-1.  **setTeam **- for setting details of new team
+1.  **setTeam**- for setting details of new team
 2.  **updateTeamDetails** - update Team Details with given parameters
 3.  **getTeam** - fetch Team Details using Team Name
 4.  **getTeamUseTeamId** - get Team Name using Team Id
 5.  **createTeam** - for creating a new team with given details
 6.  **updateTeam** - for updating the team details (this uses updateTeamDetails and getTeam)
 7.  **addMember** - for adding a new member to the team
-8.  **removeMember ** - for removing an existing member from the team.
+8.  **removeMember** - for removing an existing member from the team.
 
 ### teams.js:<br>
 
 The teams.js file is the entry point for all team related API calls. Every API call made is redirected to the teams.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.<br>
-The onRequest() event has two arguments - request and response
+The onRequest() event has two arguments - request and response <br>
     * Request object gives you access to the properties of the HTTP request sent by the client
     * Response object gives you a way to send a response back to the client.<br>
 
 The cors support is also enabled using the cors code block.
 
-The mode is fetched from the body of the data brought by the request and checked if the mode is **"create" , "update", "add-member" or "remove-member"**. 
+The mode is fetched from the body of the data brought by the request and checked if the mode is **"create" , "update", "add-member" or "remove-member"**. <br>
     * If the mode is **"create**" the **createTeam(request, response)** is called.
     * If it is **"update"** the **updateTeam(request, response)** is called. 
     * If it is **"add-member"** the **addMember(request, response)** is called.
@@ -370,11 +370,11 @@ Using **getTeam()** we determine if the team already exists or not. If it doesn�
 However if the **getTeam()** returns undefined, this indicates the team doesn’t exist and the result is **"Error: Team doesn't exist"**. The result is returned in the form of a promise.<br>
 
 ### addMembers.js:<br>
-This is used to add a member to a team. The various functions required for adding member are imported using the require function:<br>
+This is used to add a member to a team. The various functions required for adding member are imported using the require function: <br>
     * **updateTeamDetails()** - functions present in lib.js
     * **sendVerificationEmail()** - for sending the added member a verification mail.<br>
 All the details passed in through the body of the request are stored in variables for easy access.<br>
-The ‘add’ variable stores the member to be added. This variable is checked to see if it is an empty string. If not, the add variable is pushed into teamMembers. <br>
+The "add" variable stores the member to be added. This variable is checked to see if it is an empty string. If not, the add variable is pushed into teamMembers. <br>
 The teamMembers are made as a JSON object. <br>
 The **updateTeamDetails()** and **sendVerification()** functions are called and the result is **"Member added Successfully"**. If the add variable is empty the result is **"Member not found"** and the result is returned as a response. <br>
 
@@ -452,8 +452,8 @@ The appTheme is bundled into a JSON object. This object along with the UserId, i
 
 ### verifyUser.js:<br>
 This function is used to verify a user upon login. The various functions required for verifying the user are imported using the require function: <br>
-    * **getOrg()** function to retrieve the organization the user belongs to by passing the orgDomain.
-    * **getTeam()** function to retrieve the team the user belongs to by passing the orgDomain and the teamName
+    * **getOrg()** function to retrieve the organization the user belongs to by passing the orgDomain.<br>
+    * **getTeam()** function to retrieve the team the user belongs to by passing the orgDomain and the teamName<br>
     * **getUserUseEmail(), updateUser()** functions defined in lib.js <br>
 
 All the details passed in through the body of the request are stored in variables for easy access.<br>
@@ -463,7 +463,7 @@ If this verifying process is completed successfully, the response is returned as
 
 ### lib.js:<br>
 The following functions are present within the lib.js file:
-    * **setUser()** is called with all the fields present in the firestore database. To get to the particular user, move through: <br>
+    * **setUser()** is called with all the fields present in the firestore database. To get to the particular user, move through: 
    > Users > Uid <br>
 Here, the fields are set to the values passed as parameters and a promise is returned.
     * **updateUser()** works similar to **setTeam()** except only the fields which need to be updated are passed as parameters in the form of a JSON object.
