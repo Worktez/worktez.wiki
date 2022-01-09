@@ -197,6 +197,7 @@ The functions.https is used to create a function that handles HTTP events. The e
 The onRequest() event has two arguments - request and response.<br>
 * **Request** object gives you access to the properties of the HTTP request sent by the client<br>
 * **Response** object gives you a way to send a response back to the client.<br>
+
 The cors support is also enabled using the cors code block.<br>
 The mode is fetched from the body of the data brought by the request and checked if the mode is **"patch1" , "patch2", "patch3" , "patch4"  or "patchModerator".<br>
 
@@ -207,15 +208,15 @@ The mode is fetched from the body of the data brought by the request and checked
 * If it is "parchModerator" the patchModerator(request, response)is called.
     
 ### patchModerator.js :<br>
-  patchModerator.js file is used to create a patch document by using getPatchData , setPatch both the functions present in lib. <br>
-  Then in the first promise we fetch a patch document by using getPatchData.<br>
+  patchModerator.js file is used to create a patch document by using **getPatchData()** , **setPatch()** both the functions present in lib. <br>
+  Then in the first promise we fetch a patch document by using **getPatchData()**.<br>
   If the patch is undefined then the **setPatch()** function is called with all the fields present in the firestore database.<br>
   After the promise resolve if the document is created then return **"patch document created successfully"** or else **"error in creating patch document"**
 
 ### setPatch.js :<br>
-setPatch.js file is used to create other patches. By using getPatchData , setPatch both the functions present in lib. 
-We fetch data from patch1 using getPatchData if the patch is undefined , setPatch function is called to create patch1 which fixes all the counters of the team. <br>
-Now  We fetch data from patch2 using getPatchData if the patch is undefined , **setPatch()** function is called to create patch2 which adds a new field to all the tasks with default value.<br>
+setPatch.js file is used to create other patches. By using **getPatchData()** , **setPatch()** both the functions present in lib. 
+We fetch data from patch1 using **getPatchData()** if the patch is undefined , **setPatch()** function is called to create patch1 which fixes all the counters of the team. <br>
+Now  We fetch data from patch2 using **getPatchData()** if the patch is undefined , **setPatch()** function is called to create patch2 which adds a new field to all the tasks with default value.<br>
 Now We fetch data from patch3 using getPatchData if the patch is undefined , **setPatch()** function is called to create patch3 which allows the user to change a particular field in relevant tasks, enter field name and field value to get the task details.<br>
 
 ### lib.js : <br>
