@@ -468,7 +468,7 @@ This function is used to verify a user upon login. The various functions require
 * **getUserUseEmail(), updateUser()** functions defined in lib.js <br>
 
 All the details passed in through the body of the request are stored in variables for easy access.<br>
-Using the getTeam function we obtain the details of the team the user is in. In the team, if the user is present in teamMembers, we use **getOrg()** to obtain the organization the user is in. <br>
+Using the **getTeam()** function we obtain the details of the team the user is in. In the team, if the user is present in teamMembers, we use **getOrg()** to obtain the organization the user is in. <br>
 The organization and the team the user is in, is updated using a JSON object which is passed into the **updateUser()** function. <br>
 If this verifying process is completed successfully, the response is returned as **"User Verified Successfully"** else it is returned as **"Error"**. <br>
 
