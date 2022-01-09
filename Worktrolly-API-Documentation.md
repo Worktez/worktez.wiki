@@ -447,7 +447,7 @@ And these details are passed in to the sendMail function and the result returned
 
 ### updateDateOfJoining.js:<br>
 This function is used to update the date of joining for a particular user. The various functions required for updating the date of joining are imported using the require function: <br>
-* ** updateUser, getUserUseEmail** - functions defined in lib.js <br>
+* **updateUser(), getUserUseEmail()** - functions defined in lib.js <br>
 
 The **updateDateOfJoining** accepts two parameters - memberEmail and date(new date to be updated). The **getUserUseEmail()** function is used to obtain the user’s id using the memberEmail. <br>
 
@@ -457,6 +457,7 @@ The result is returned in the form of a Promise. <br>
 ### updateTheme.js:<br>
 This function is used to update the theme of the application. The various functions required for updating the theme are imported using the require function: <br>
 * **updateUser()** - function defined in lib.js<br>
+
 All the details passed in through the body of the request are stored in variables for easy access.<br>
 The appTheme is bundled into a JSON object. This object along with the UserId, is passed as parameters in the updateUser function call and the response is returned. If the theme is not updated successfully the error is returned as response.<br>
 
