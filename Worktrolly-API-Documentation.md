@@ -195,28 +195,28 @@ The patch API reside under following structure:
 The patch.js file is the entry point for all patch related API calls. Every API call made is redirected to the patch.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event.<br>
 The onRequest() event has two arguments - request and response.<br>
-Request object gives you access to the properties of the HTTP request sent by the client<br>
-Response object gives you a way to send a response back to the client.<br>
+* **Request** object gives you access to the properties of the HTTP request sent by the client<br>
+* **Response** object gives you a way to send a response back to the client.<br>
 The cors support is also enabled using the cors code block.<br>
-The mode is fetched from the body of the data brought by the request and checked if the mode is ‘patch1’ , ‘patch2’, ‘patch3’ , ‘patch4’  or ‘patchModerator’.<br>
+The mode is fetched from the body of the data brought by the request and checked if the mode is **"patch1" , "patch2", "patch3" , "patch4"  or "patchModerator".<br>
 
-* If the mode is ‘patch1’ the patch1(request, response) is called.
-* If it is ‘patch2’ the patch2(request, response) is called. 
-* If it is ‘patch3’ the patch3(request, response) is called.
-* If it is ‘patch4’ the patch4(request, response) is called. 
-* If it is ‘parchModerator’ the patchModerator(request, response)is called.
+* If the mode is "patch1" the patch1(request, response) is called.
+* If it is "patch2" the patch2(request, response) is called. 
+* If it is "patch3" the patch3(request, response) is called.
+* If it is "patch4" the patch4(request, response) is called. 
+* If it is "parchModerator" the patchModerator(request, response)is called.
     
 ### patchModerator.js :<br>
   patchModerator.js file is used to create a patch document by using getPatchData , setPatch both the functions present in lib. <br>
   Then in the first promise we fetch a patch document by using getPatchData.<br>
-  If the patch is undefined then the setPatch function is called with all the fields present in the firestore database.<br>
+  If the patch is undefined then the **setPatch()** function is called with all the fields present in the firestore database.<br>
   After the promise resolve if the document is created then return **"patch document created successfully"** or else **"error in creating patch document"**
 
 ### setPatch.js :<br>
 setPatch.js file is used to create other patches. By using getPatchData , setPatch both the functions present in lib. 
 We fetch data from patch1 using getPatchData if the patch is undefined , setPatch function is called to create patch1 which fixes all the counters of the team. <br>
-Now  We fetch data from patch2 using getPatchData if the patch is undefined , setPatch function is called to create patch2 which adds a new field to all the tasks with default value.<br>
-Now We fetch data from patch3 using getPatchData if the patch is undefined , setPatch function is called to create patch3 which allows the user to change a particular field in relevant tasks, enter field name and field value to get the task details.<br>
+Now  We fetch data from patch2 using getPatchData if the patch is undefined , **setPatch()** function is called to create patch2 which adds a new field to all the tasks with default value.<br>
+Now We fetch data from patch3 using getPatchData if the patch is undefined , **setPatch()** function is called to create patch3 which allows the user to change a particular field in relevant tasks, enter field name and field value to get the task details.<br>
 
 ### lib.js : <br>
  The lib.js file is the only place within the API where the db is accessed. This db is exported from the lib.js within the application folder.<br>
@@ -226,39 +226,41 @@ Now We fetch data from patch3 using getPatchData if the patch is undefined , set
 
 ### patch1.js :<br>
 Patch1.js  file is used to fix counters of all the sprints and teams . <br>
-First the firebase-firestore is set up using admin access. Then in the first promise we will fetch orgDomain and teamId data to get to the teamDoc using getTeamUseTeamId and log “executing promise 1 of patch 1.” If the total sprint is 0, call createSprintId . Now create Backlog and Deleted with Default Values if they don't exist by using createBacklogAndDeleted. Now call sprintCounters.<br>
+
+First the firebase-firestore is set up using admin access. Then in the first promise we will fetch orgDomain and teamId data to get to the teamDoc using **getTeamUseTeamId()** and log **"executing promise 1 of patch 1."** If the total sprint is 0, call **createSprintId()** . Now create Backlog and Deleted with Default Values if they don't exist by using **createBacklogAndDeleted()**. Now call **sprintCounters()**.<br>
+
 Then in promise 2 we have to assign task to team through,<br>
 Organization > orgDomain > tasks > teamId > team <br>
-Then log “executing promise 2 of patch 1” <br>
-Then call updateTeamDetails to update the JSON file here.<br>
-If both promises are resolved then return “patch1 executed successfully”. And do updatePatchData to log “counters updated” or else log “error occurred in updating counters”.<br>
-Now call function sprintCounters , if it shows the added sprint then show status “completed” or else updateSprint to resolve the promise.<br>
-Now call function createSprintId , if it shows sprint no. -1 then return **"Backlog"** and if sprint no. is -2 then return **"deleted"** <br>
-Now call createBackLogAndDeleted if the doc does not exist then do setSprint and resolve the promise.<br>
+Then log **"executing promise 2 of patch 1"** <br>
+Then call **updateTeamDetails()** to update the JSON file here.<br>
+If both promises are resolved then return **"patch1 executed successfully"**. And do updatePatchData to log **"counters updated"** or else log **"error occurred in updating counters"**.<br>
+Now call function **sprintCounters()** , if it shows the added sprint then show status “completed” or else updateSprint to resolve the promise.<br>
+Now call function **createSprintId()** , if it shows sprint no. -1 then return **"Backlog"** and if sprint no. is -2 then return **"deleted"** <br>
+Now call **createBackLogAndDeleted()** if the doc does not exist then do setSprint and resolve the promise.<br>
 
 ### patch2.js:<br>
 patch2.js file is used to add a new field to all the tasks with a default value. In first promise we have to get to the task through: <br>
 Organization > orgDomain > Tasks > task. And log executing promise 1 of patch2. And call update tasks .<br>
 After the promise is resolved, show "OK , patch2 is executed".<br>
-And call updatePatchData to get orgDomain and uid. <br>
+And call **updatePatchData()** to get orgDomain and uid. <br>
 If everything goes well log **"counters updated"** or else log **"patch error in updating counters"**. <br>
 
 ### patch3.js:<br>
 patch3.js file is used to allow the user to change a particular field in relevant tasks, enter field name and field value to get the task details. In first promise we have to get to the field value through: <br>
-Organization -> orgDomain -> Tasks -> oldFieldValue -> task. And log executing promise 1 of patch3. And call updateTask .<br>
-After the promise is resolved, show **“OK , patch3 is executed”**.
-And call updatePatchData to get orgDomain and uid.
-If everything goes well log **"updated"** or else log **"patch error in updating value"**.
+Organization -> orgDomain -> Tasks -> oldFieldValue -> task. And log executing promise 1 of patch3. And call **updateTask()** .<br>
+After the promise is resolved, show **“OK , patch3 is executed”**. <br>
+And call **updatePatchData()** to get orgDomain and uid.<br>
+If everything goes well log **"updated"** or else log **"patch error in updating value"**. <br>
 
 #### patch4.js: <br>
 patch4.js file is used to update the uid of previous activities. In promise 1 we get to the activities through:<br> 
 Organization> orgDomain > Activity > activities.<br>
-call updateActivities to get to the actions through Organization >orgDomain > Activity > activityId > Action > actions .<br>
-And log “activity length is” if the length is greater than 0 then log “Action” “for Activity” . Then call updateAction to get uid .<br>
+call **updateActivities()** to get to the actions through Organization >orgDomain > Activity > activityId > Action > actions .<br>
+And log “activity length is” if the length is greater than 0 then log “Action” “for Activity” . Then call **updateAction()** to get uid .<br>
 After the promise is resolved successfully , show **"ok , patch4 executed"** and **"activities updated"** else show **"patch error in updating activities."**
 
 ### patch5.js:<br>
-It updates the user's Id(UId) to a new value if there’s no uid before or if the user updates it.
+It updates the user's Id(UId) to a new value if there’s no uid before or if the user updates it.<br>
 
 ***
 
@@ -279,10 +281,12 @@ The Sprints API is used for creating, updating, setting, and getting sprints. Th
 The sprints.js file is the entry point for all sprint related API calls. Every API call made is redirected to the sprints.js file. First the required functions are imported using the require function which is the easiest way to include modules that exist in separate files.<br>
 The functions.https is used to create a function that handles HTTP events. The event handler for an HTTP function listens for the onRequest() event. <br>
 The onRequest() event has two arguments - request and response
-    * Request object gives you access to the properties of the HTTP request sent by the client
-    * Response object gives you a way to send a response back to the client.
+* Request object gives you access to the properties of the HTTP request sent by the client
+* Response object gives you a way to send a response back to the client.<br>
+
 The cors support is also enabled using the cors code block.<br>
-The mode is fetched from the body of the data brought by the request and checked if the mode is ‘create’ or ‘update’. If ‘create’ the createNewSprint(request, response) is called, else if it is ‘update’ the updateSprintStatus(request, response) is called. <br>
+The mode is fetched from the body of the data brought by the request and checked if the mode is **"create"** or **"update"**.<br>
+ If **"create"** the **createNewSprint(request, response)** is called, else if it is **"update"** the **updateSprintStatus(request, response)** is called. <br>
 
 ### createNewSprint.js: <br>
 This is used to create a new sprint. The various functions required for creating a new sprint are imported using the require function:<br>
@@ -376,6 +380,7 @@ However if the **getTeam()** returns undefined, this indicates the team doesn’
 This is used to add a member to a team. The various functions required for adding member are imported using the require function: <br>
 * **updateTeamDetails()** - functions present in lib.js
 * **sendVerificationEmail()** - for sending the added member a verification mail.<br>
+
 All the details passed in through the body of the request are stored in variables for easy access.<br>
 The "add" variable stores the member to be added. This variable is checked to see if it is an empty string. If not, the add variable is pushed into teamMembers. <br>
 The teamMembers are made as a JSON object. <br>
@@ -431,7 +436,7 @@ Using the userId that is passed, a new user is created using the setUser functio
 
 ### updateUser.js:<br>
 This is used to update an existing user. The various functions required for updating an user are imported using the require function:
-* **updateUser**- function defined in lib.js<br>
+* **updateUser()**- function defined in lib.js<br>
 
 All the details passed in through the body of the request are stored in variables for easy access. <br>
 The details to be updated are bundled into a JSON object and this, along with the UserId is passed as parameters when calling the **updateUser()** function. <br>
@@ -449,7 +454,7 @@ And these details are passed in to the sendMail function and the result returned
 This function is used to update the date of joining for a particular user. The various functions required for updating the date of joining are imported using the require function: <br>
 * **updateUser(), getUserUseEmail()** - functions defined in lib.js <br>
 
-The **updateDateOfJoining** accepts two parameters - memberEmail and date(new date to be updated). The **getUserUseEmail()** function is used to obtain the user’s id using the memberEmail. <br>
+The **updateDateOfJoining()** accepts two parameters - memberEmail and date(new date to be updated). The **getUserUseEmail()** function is used to obtain the user’s id using the memberEmail. <br>
 
 Using the UserId, if the previousDateOfJoining is null, the DateOfJoining is updated to the new date and added to a JSON object. The updateUser function is called by passing the UserId and the JSON object just created. <br>
 The result is returned in the form of a Promise. <br>
