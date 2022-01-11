@@ -1,8 +1,7 @@
 ## Firebase Setup:   
 1. Install firebase using the following commands
     * `npm install -g firebase-tools`
-    * `firebase login`
-    * `firebase init`
+
 2. To deploy a firebase project, use `firebase deploy` command.
    
 ## How to clone:   
