@@ -16,7 +16,7 @@ The lib.js file is the only place within the API where the db is accessed. This 
 
 ## 1. APPLICATION 
 
-Application API is used for the basic data of the app.The data in here is used a total of are created and completed by different users and teams.<br> 
+Application API is used for the basic data of the app.<br> 
 The Application API resides in the following structure:<br>
 It contains of only one file:<br>
 ### Lib.js <br>
