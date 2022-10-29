@@ -338,6 +338,8 @@ The Teams API is used for various functions including: <br>
 6.  **updateTeam** - for updating the team details (this uses updateTeamDetails and getTeam)
 7.  **addMember** - for adding a new member to the team
 8.  **removeMember** - for removing an existing member from the team.
+9.  **getAllTeamData** - to get all the team data in the organization.
+10. **getAllLabels** - to get all the labels data in the specified format. 
 
 ### teams.js:<br>
 
@@ -381,11 +383,24 @@ However if the **getTeam()** returns undefined, this indicates the team doesn’
 This is used to add a member to a team. The various functions required for adding member are imported using the require function: <br>
 * **updateTeamDetails()** - functions present in lib.js
 * **sendVerificationEmail()** - for sending the added member a verification mail.<br>
-
-All the details passed in through the body of the request are stored in variables for easy access.<br>
 The "add" variable stores the member to be added. This variable is checked to see if it is an empty string. If not, the add variable is pushed into teamMembers. <br>
 The teamMembers are made as a JSON object. <br>
 The **updateTeamDetails()** and **sendVerification()** functions are called and the result is **"Member added Successfully"**. If the add variable is empty the result is **"Member not found"** and the result is returned as a response. <br>
+
+### getAllTeamData.js:<br>
+This is used to get all the data of a team within the organization. The data returned here is stored in the service: <br>
+* **getAllTeams()** - function present in lib.js to get the team data from DB.
+
+### getAllLabels.js:<br>
+This is used to get all the labels of all the teams present in the organization. It returns in a custom structure for easy usage.
+The structure is as follows.
+
+![image](https://user-images.githubusercontent.com/68627768/198829433-a85cb107-0ef6-46af-9589-30d97b8a6cab.png)
+
+All the details passed in through the body of the request are stored in variables for easy access.<br>
+The data can be accessed with the following format.
+
+`teamsLabelsJson["TeamName"]["Scope"]["DisplayName"].ColorCode`
 
 ### removeMember.js:<br>
 The email of the team member to be removed will be passed through the request. The index of this is stored in the ‘index’ variable. <br>
@@ -499,10 +514,3 @@ Here, the fields are set to the values passed as parameters and a promise is ret
 
 
 ***
-
-
-
-
-
-
-
