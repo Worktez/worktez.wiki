@@ -35,5 +35,7 @@ The _First Part_ of the commit message should contain the _Brach name_ you are w
 
 The _second Part_ of the commit message should give a _brief of the changes_ done.
 
+Eg: `Fix(Dashboard):Improved Labels with Lazy loading`
+
 
 
