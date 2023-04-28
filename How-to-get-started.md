@@ -1,8 +1,8 @@
 ## Firebase Setup:   
-1. Install firebase using the following commands
+1. Install Firebase using the following commands
     * `npm install -g firebase-tools`
 
-2. To deploy a firebase project, use `firebase deploy` command.
+2. Use the `firebase deploy` command to deploy a firebase project.
    
 ## How to clone:   
 1. Fork the [Worktez](https://github.com/Worktez/worktez) repository.
@@ -16,26 +16,26 @@
 3. Check out your branch: `git checkout <your branch name>`
 4. Make changes and commit them: `git commit -a`
 5. Push your changes:  `git push --set-upstream origin <your branch name>`
-6. Create a pull request to `dev-angular` bracnch.
+6. Create a pull request to the `dev-angular` branch.
 
 ## Working Branch Naming conventions:
-Main Branch should be Given as `Feat` or `Fix` to define that it is a Feature or Fix respectively.
+Main Branch should be Given as `Feat` or `Fix` to define it as a Feature or Fix, respectively.
 
-Main Branch should be a subBranch of Master.
+Main Branch should be a sub-branch of the Master.
 
-The SubBranch should be describing the Component you are working on.
+The SubBranch should describe the Component you are working on.
 
 Eg: `Fix/Dashboard`
     `Feat/Meets`
 
 ## Commit Message Conventions:
-The commit message should be Limited to **72 characters**.
+The commit message should be limited to **72 characters**.
 
 The _First Part_ of the commit message should contain the _Brach name_ you are working on.
 
 The _second Part_ of the commit message should give a _brief of the changes_ done.
 
-Eg: `Fix(Dashboard):Improved Labels with Lazy loading`
+Eg: `Fix(Dashboard): Improved Labels with Lazy loading`
 
 
 
