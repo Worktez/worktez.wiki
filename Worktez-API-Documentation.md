@@ -7,7 +7,8 @@ Go to the code
 * model <br>
 and you will find the list of APIs.
 
-
+### Codebase Map
+The codebase map is powered by CodeSee. Find the link [here!](https://app.codesee.io/maps/public/dcc921a0-288e-11ee-8f89-25d6739bb76b)
 
 ### Lib.js (available in every API)
 The lib.js file is the only place within the API where the db is accessed. This db is exported from the lib.js within the application folder.
